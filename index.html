@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elf on Overtime</title>
+<meta name="claude:search" content="Website for the Solana meme coin Elf on Overtime ($OTELF), launched on pump.fun. Visitors play an arcade night-shift game catching gifts and coffee while throwing snowballs at Santa, get a shareable payslip, punch a daily timecard and file joke grievances. Dark snowy night poster style in black, Santa red and kraft-paper brown, like a crypto memecoin landing page.">
+<meta name="description" content="Santa gets the credit. The elf works overtime. Underpaid, overworked and running on caffeine. $OTELF on Solana.">
+<link rel="canonical" href="https://elfonovertime.lol/">
+<meta property="og:url" content="https://elfonovertime.lol/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Elf on Overtime ($OTELF)">
+<meta property="og:description" content="Santa gets the credit. The elf works overtime. Christmas isn't making itself.">
+<link rel="icon" href="assets/pfp.webp">
+<link rel="artifact-thumbnail" href="assets/thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Permanent+Marker&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* VOICE: deadpan tired-worker comedy, loud like a protest poster at midnight.
+   IDEA: the elf's workplace paperwork: timecard, payslip, grievance tickets, ID badge.
+   PICTURE: the user's banner up top, then the playable night-shift game as the centrepiece.
+   COLOUR+TYPE: night black, Santa red, kraft-cup brown, snow white; Permanent Marker brush titles, Archivo body, Special Elite for paperwork.
+   LAYOUT: full-bleed bands, banner hero, game wide, paperwork in two-column grids that stack under 760px. */
+:root{color-scheme:dark;--bg:#0a0a0e;--panel:#15141b;--line:#2a2833;--ink:#f5f1ea;--mute:#aaa4a0;--red:#e3141e;--red2:#ff3b3b;--kraft:#b4884f;--paper:#eee4cf;--pink:#2b2118}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Permanent Marker",cursive;font-weight:400;line-height:1.05;margin:0 0 .4em;text-wrap:balance}
+h2{font-size:clamp(32px,5vw,52px)}
+h3{font-size:24px}
+a{color:inherit}
+p{margin:0 0 1em}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:800 16px Archivo,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.red:hover{background:var(--red2)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.lede{color:var(--mute);max-width:62ch}
+.paper{background:var(--paper);color:var(--pink);font-family:"Special Elite",monospace;border-radius:4px;box-shadow:0 18px 40px #0009}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:50}
+/* buttons: chunky 3D press, light sweep, glowing CTA */
+.btn{position:relative;overflow:hidden;isolation:isolate;box-shadow:0 4px 0 #000;transition:transform .15s,box-shadow .15s,background .2s,border-color .2s}
+.btn::after{content:"";position:absolute;inset:-2px;z-index:-1;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.38) 50%,transparent 65%);transform:translateX(-115%);transition:transform .7s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 7px 0 #000,0 14px 28px rgba(0,0,0,.45);background:rgba(255,255,255,.07)}
+.btn:hover::after{transform:translateX(115%)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #000;transition-duration:.05s}
+.btn.red{background:linear-gradient(180deg,#ff2d36,#c90f18);border-color:#ff4a52;box-shadow:0 4px 0 #6d070c}
+.btn.red:hover{background:linear-gradient(180deg,#ff434b,#d8121b);box-shadow:0 7px 0 #6d070c,0 10px 32px rgba(227,20,30,.55)}
+.btn.red:active{box-shadow:0 1px 0 #6d070c}
+.btn.glow{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 4px 0 #6d070c,0 0 0 7px rgba(227,20,30,.2),0 0 36px rgba(227,20,30,.6)}}
+.btn[disabled]{opacity:.65;cursor:default;transform:none;animation:none}
+.btn[disabled]::after{display:none}
+/* scroll reveals (only when JS + motion allowed) */
+.js-anim .rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.js-anim .rv.l{transform:translateX(-46px)}
+.js-anim .rv.z{transform:scale(.93) translateY(24px)}
+.js-anim .rv.in{opacity:1;transform:none}
+h2::after{content:"";display:block;width:min(150px,40%);height:7px;margin-top:12px;background:var(--red);border-radius:4px 2px 6px 3px;transform:skewX(-14deg);transform-origin:left}
+.js-anim h2::after{transform:scaleX(0) skewX(-14deg);transition:transform .9s .3s cubic-bezier(.2,.8,.2,1)}
+.js-anim h2.in::after{transform:scaleX(1) skewX(-14deg)}
+#payroll h2::after{background:#fff}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<style>
+.nav{position:sticky;top:0;z-index:40;background:#0a0a0ee6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 22px "Permanent Marker",cursive}
+.brand img{width:40px;height:40px;border-radius:50%;border:2px solid var(--red);object-fit:cover}
+.navlinks{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.navlinks a{padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--mute);font-weight:600}
+.navlinks a{position:relative}
+.navlinks a::after{content:"";position:absolute;left:12px;right:12px;bottom:5px;height:2px;background:var(--red);transform:scaleX(0);transition:transform .25s}
+.navlinks a:hover{color:var(--ink);background:var(--panel)}
+.navlinks a:hover::after{transform:scaleX(1)}
+.brand img{transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.brand:hover img{transform:rotate(-14deg) scale(1.12)}
+.prog{position:absolute;left:0;right:0;bottom:-2px;height:3px;background:linear-gradient(90deg,var(--kraft),var(--red));transform-origin:left;transform:scaleX(0)}
+.nav .btn{min-height:42px;padding:0 16px}
+@media(max-width:860px){.navlinks{display:none}.nav .btn{margin-left:auto}}
+</style>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top"><img src="assets/pfp.webp" alt="">$OTELF</a>
+  <nav class="navlinks" aria-label="Sections">
+    <a href="#shift">Play</a><a href="#timecard">Timecard</a><a href="#file">The elf</a><a href="#payroll">Payroll</a><a href="#buy">How to buy</a><a href="#schedule">Roadmap</a>
+  </nav>
+  <a class="btn red js-buy" href="https://pump.fun" target="_blank" rel="noopener">Buy on pump.fun</a>
+</div><div class="prog" id="prog"></div></header>
+
+<style>
+.hero{padding:0;position:relative}
+.artw{overflow:hidden;position:relative;background:#111}
+.artw::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.par{will-change:transform}
+.hero .art{display:block;width:100%;aspect-ratio:2172/724;object-fit:cover;animation:kb 2.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes kb{from{transform:scale(1.14);filter:brightness(.35) blur(3px)}}
+.herobar>*{animation:rise .9s .5s cubic-bezier(.2,.8,.2,1) both}
+.herobar>*+*{animation-delay:.7s}
+.hero h1 em{display:inline-block;animation:rise .9s .9s cubic-bezier(.2,.8,.2,1) both}
+.herobar{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(24px,4vw,48px) max(5vw,16px) clamp(36px,5vw,64px);max-width:1240px;margin:0 auto}
+.hero h1{font-size:clamp(36px,5.4vw,56px)}
+.hero h1 em{font-style:normal;color:var(--red)}
+.ca{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.ca .lbl{font-size:13px;color:var(--mute);margin-bottom:6px}
+.carow{display:flex;gap:8px}
+.carow code{flex:1;display:flex;align-items:center;padding:0 14px;min-height:48px;background:#000;border:1px dashed #444;border-radius:10px;font:14px/1.3 "Special Elite",monospace;overflow-wrap:anywhere;color:#fff}
+.carow .btn{flex:none}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin-top:10px}
+.links .btn{padding:0 10px;font-size:15px}
+@media(max-width:760px){.herobar{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero" id="top">
+  <div class="artw"><div class="par" id="par"><img class="art" src="assets/banner.webp" alt="Elf on Overtime banner: an exhausted elf in a Santa hat and black hoodie slumped at a snowy desk with a coffee and a checklist; sign reads Santa gets the credit, I work overtime"></div></div>
+  <div class="herobar">
+    <div>
+      <h1>Santa gets the credit. <em>The elf works overtime.</em></h1>
+      <p class="lede">Underpaid, overworked and running on caffeine. 4 hours of sleep, 0 thank-yous, 1 candy cane a year. Christmas isn't making itself, so the elf finally made a coin. $OTELF on Solana.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn red glow" href="#shift">Work a shift</a>
+        <a class="btn js-buy" href="https://pump.fun" target="_blank" rel="noopener">Buy $OTELF</a>
+      </div>
+    </div>
+    <div class="ca">
+      <div class="lbl" id="caLbl">Contract address (Solana)</div>
+      <div class="carow"><code id="caText">Drops at launch on pump.fun</code><button class="btn red" id="caCopy" type="button">Copy</button></div>
+      <div class="links">
+        <a class="btn js-chart" href="https://dexscreener.com/solana" target="_blank" rel="noopener">Chart</a>
+        <a class="btn js-x" href="https://x.com" target="_blank" rel="noopener">X</a>
+        <a class="btn js-tg" href="https://t.me" target="_blank" rel="noopener">Telegram</a>
+        <a class="btn js-dc" href="#" target="_blank" rel="noopener">Discord</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.mqw{overflow:hidden;padding:10px 0}
+.marq{background:var(--red);color:#fff;overflow:hidden;border-block:3px solid #000;transform:rotate(-1deg) scaleX(1.02) skewX(var(--sk,0deg))}
+.marq div{display:flex;gap:40px;white-space:nowrap;padding:12px 0;font:400 22px "Permanent Marker",cursive;width:max-content;animation:mq 38s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="mqw" aria-hidden="true"><div class="marq"><div id="marq"></div></div></div>
+
+<style>
+#shift .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+#shift .head p{margin:0}
+.best{font:15px "Special Elite",monospace;color:var(--kraft)}
+.hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.hud div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.hud small{display:block;color:var(--mute);font-size:13px}
+.hud b{font:400 26px/1.1 "Permanent Marker",cursive}
+.hud .stolen b{color:var(--red2)}
+.meter{height:14px;background:#000;border-radius:8px;overflow:hidden;border:1px solid #333;margin-top:6px}
+.meter i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#6b4423,var(--kraft));transition:width .1s}
+.meter.low i{background:var(--red)}
+.stage{position:relative;height:clamp(440px,58vw,580px);border-radius:18px;overflow:hidden;border:3px solid #000;box-shadow:0 0 0 2px var(--line),0 30px 70px #000}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.ov{position:absolute;inset:0;display:grid;place-items:center;align-content:safe center;padding:16px;background:radial-gradient(#0a0a0ecc,#0a0a0ef2);overflow:auto}
+.ov[hidden]{display:none}
+.card{max-width:440px;width:100%;text-align:center}
+.card img{width:110px;height:110px;border-radius:50%;border:3px solid var(--red);object-fit:cover}
+.card h3{font-size:34px;margin:10px 0 6px}
+.card p{color:var(--mute)}
+.slip{padding:22px 22px 18px;text-align:left;font-size:15px;position:relative}
+.slip h4{margin:0 0 2px;font:400 22px "Special Elite",monospace;text-align:center}
+.slip .sub{text-align:center;font-size:13px;margin-bottom:10px}
+.slip dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;margin:0;padding:10px 0;border-block:2px dashed #8a7b62}
+.slip dd{margin:0;text-align:right;white-space:nowrap}
+.slip .net{display:flex;justify-content:space-between;font-size:18px;padding-top:10px}
+.slip .stamp{position:absolute;right:14px;top:56px;transform:rotate(-14deg);border:3px solid var(--red);color:var(--red);padding:2px 10px;font:400 20px "Permanent Marker",cursive;opacity:.85}
+.slipbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.ctrl{display:none;grid-template-columns:1fr 1.3fr 1fr;gap:8px;margin-top:8px}
+.ctrl button{min-height:56px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:800 17px Archivo;touch-action:none;user-select:none;box-shadow:0 4px 0 #000;transition:transform .05s,box-shadow .05s}
+.ctrl button:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
+.ctrl .sb{background:#fff;color:#000;border-color:#fff;box-shadow:0 4px 0 #9a9a9a}
+@media(hover:none),(max-width:760px){.ctrl{display:grid}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;color:var(--mute);font-size:15px}
+.legend b{color:var(--ink)}
+.mute{background:none;border:0;color:var(--mute);font:600 14px Archivo;cursor:pointer;text-decoration:underline;padding:10px 0}
+@media(max-width:600px){.hud{grid-template-columns:repeat(2,minmax(0,1fr))}.hud b{font-size:22px}.stage{height:520px}.slip{padding:16px 14px 14px;font-size:13px}.slip dl{grid-template-columns:auto auto;column-gap:8px}.slip dt{white-space:nowrap}.slip .stamp{top:44px;font-size:16px}.slipbtns .btn{padding:0 14px}}
+</style>
+<section class="band" id="shift"><div class="wrap">
+  <div class="head">
+    <div><h2>Work the night shift</h2><p class="lede">Catch the gifts, chug the coffee, dodge the coal. When Santa swoops in to take the credit, hit him with a snowball. Pass out and the shift is over.</p></div>
+    <div><div class="best" id="bestTxt">Personal best: none yet</div><button class="mute" id="muteBtn" type="button">Sound: on</button></div>
+  </div>
+  <div class="hud">
+    <div><small>Gifts wrapped</small><b id="hGifts">0</b></div>
+    <div class="stolen"><small>Santa took credit for</small><b id="hStolen">0</b></div>
+    <div><small>Shift clock</small><b id="hClock">18:00</b></div>
+    <div><small>Caffeine</small><div class="meter" id="meter"><i id="hCaf"></i></div></div>
+  </div>
+  <div class="stage" id="stage">
+    <canvas id="game" aria-label="Night shift game"></canvas>
+    <div class="ov" id="ovStart"><div class="card">
+      <img src="assets/pfp.webp" alt="">
+      <h3>Clock in, elf</h3>
+      <p>Move with ← → or A D, or drag. Throw snowballs with Space, or tap the top of the screen.</p>
+      <button class="btn red glow" id="startBtn" type="button">Start my shift</button>
+    </div></div>
+    <div class="ov" id="ovEnd" hidden><div class="card">
+      <div class="paper slip" id="slip"></div>
+      <div class="slipbtns">
+        <button class="btn red" id="againBtn" type="button">Clock in again</button>
+        <a class="btn" id="shareX" href="#" target="_blank" rel="noopener">Post my payslip</a>
+        <button class="btn" id="copyBrag" type="button">Copy</button>
+      </div>
+    </div></div>
+  </div>
+  <div class="ctrl" aria-hidden="true">
+    <button id="bL" type="button">←</button><button class="sb" id="bS" type="button">Snowball</button><button id="bR" type="button">→</button>
+  </div>
+  <div class="legend">
+    <span><b>Gift</b> +1 wrapped</span><span><b>Gold gift</b> +5</span><span><b>Coffee</b> refills caffeine</span><span><b>Coal</b> drains caffeine</span><span><b>Santa</b> steals 15% every second he's on screen</span><span><b>Snowball hit</b> takes it all back +3</span>
+  </div>
+</div></section>
+
+<style>
+#timecard{background:linear-gradient(#0a0a0e,#140f12)}
+.tc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;transition:transform .3s,border-color .3s}
+.stat:hover{transform:translateY(-4px);border-color:#444}
+.stat small{color:var(--mute);font-size:14px}
+.stat b{display:block;font:400 clamp(26px,3.4vw,38px)/1.1 "Permanent Marker",cursive;white-space:nowrap}
+.stat.hot b{color:var(--red2)}
+.punch{padding:20px}
+.punch h3{font:400 22px "Special Elite",monospace;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.grid24{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.cell{aspect-ratio:1;border:1.5px solid #a8987c;border-radius:4px;position:relative;display:grid;place-items:center;font-size:15px}
+.cell.today{border:2px solid var(--pink);background:#fff8}
+.cell.on::after{content:"IN";position:absolute;inset:8%;display:grid;place-items:center;border:2px solid var(--red);border-radius:50%;color:var(--red);font:400 18px "Permanent Marker",cursive;transform:rotate(-12deg);background:#eee4cfcc}
+.cell.on.pop::after{animation:stamp .35s ease-out}
+@keyframes stamp{from{transform:scale(2.4) rotate(-30deg);opacity:0}}
+.punch .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.punch .btn{border-color:var(--pink);color:var(--pink);font-family:Archivo}
+.punch .btn.red{color:#fff;border-color:var(--red)}
+@media(max-width:860px){.tc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="timecard"><div class="wrap tc">
+  <div>
+    <h2>Live timesheet</h2>
+    <p class="lede">The elf has been on the clock since November 1st. Nobody has said thank you. Every number here updates live.</p>
+    <div class="stats">
+      <div class="stat hot"><small>Hours worked this season</small><b id="sHours">0</b></div>
+      <div class="stat"><small>Christmas deadline in</small><b id="sCount">0d 00:00:00</b></div>
+      <div class="stat"><small>Coffees consumed</small><b id="sCoffee">0</b></div>
+      <div class="stat"><small>Thank-yous from Santa</small><b>0</b></div>
+    </div>
+  </div>
+  <div class="paper punch">
+    <h3><span>Your timecard, Dec 1–24</span><span id="streak">0 days</span></h3>
+    <div class="grid24" id="grid24"></div>
+    <div class="row">
+      <span id="punchMsg" style="font-size:15px">Clock in every day until Christmas Eve.</span>
+      <button class="btn red" id="punchBtn" type="button">Clock in today</button>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.file{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@property --rz{syntax:"<angle>";inherits:false;initial-value:-2deg}
+.bwrap{padding:10px}
+.badge{position:relative;max-width:380px;margin:0 auto;background:#fff;color:#111;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px #000;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(var(--rz));animation:sway 7s ease-in-out infinite;transition:box-shadow .3s}
+@keyframes sway{50%{--rz:1.5deg}}
+.badge::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.45),transparent 55%);opacity:0;transition:opacity .3s;pointer-events:none}
+.bwrap:hover .badge{box-shadow:0 34px 80px #000,0 0 0 3px var(--red)}
+.bwrap:hover .badge::after{opacity:1}
+.badge .top{background:var(--red);color:#fff;padding:14px 18px;font:400 22px "Permanent Marker",cursive;display:flex;justify-content:space-between}
+.badge img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.badge dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:0;padding:16px 18px 20px;font:15px "Special Elite",monospace}
+.badge dt{color:#777}.badge dd{margin:0}
+.gv{padding:22px;margin-top:18px;min-height:180px}
+.gv .tk{display:flex;justify-content:space-between;font-size:14px;border-bottom:2px dashed #8a7b62;padding-bottom:8px;margin-bottom:12px;gap:10px;flex-wrap:wrap}
+.gv q{display:block;font-size:20px;line-height:1.4;quotes:none}
+.gv .st{margin-top:14px;color:var(--red);font-size:15px}
+.gbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+@media(max-width:860px){.file{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="file"><div class="wrap file">
+  <div class="bwrap"><div class="badge">
+    <div class="top"><span>North Pole Workshop</span><span>Staff</span></div>
+    <img src="assets/pfp.webp" alt="The elf: tired, dark circles, Santa hat, black hoodie, holding a coffee">
+    <dl>
+      <dt>Name</dt><dd>Santa never asked</dd>
+      <dt>Dept.</dt><dd>Wrapping &amp; overtime</dd>
+      <dt>Hours</dt><dd>112 a week, minimum</dd>
+      <dt>Salary</dt><dd>1 candy cane / year</dd>
+      <dt>Benefits</dt><dd>Snow</dd>
+      <dt>Status</dt><dd>Running on caffeine</dd>
+    </dl>
+  </div></div>
+  <div>
+    <h2>File a grievance with HR</h2>
+    <p class="lede">The elf has complaints. HR is Santa. Every ticket goes straight into the gift sack, unread. File one anyway and post it.</p>
+    <div class="paper gv" aria-live="polite">
+      <div class="tk"><span id="gNo">Ticket #000000</span><span>Filed by: the elf</span></div>
+      <q id="gTxt">Press the button. The elf has a lot to say.</q>
+      <div class="st">Status: ignored by Santa</div>
+    </div>
+    <div class="gbtns">
+      <button class="btn red" id="gBtn" type="button">File a grievance</button>
+      <a class="btn" id="gX" href="#" target="_blank" rel="noopener">Post it</a>
+      <button class="btn" id="gCopy" type="button">Copy</button>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#payroll{background:var(--red);color:#fff}
+#payroll .lede{color:#ffe1e1}
+.pay{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.pay div{background:#0a0a0e;border-radius:16px;padding:20px;border:2px solid #000;transition:transform .3s cubic-bezier(.3,1.5,.5,1),box-shadow .3s}
+.pay div:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 18px 0 #6d070c}
+.pay small{color:var(--mute);font-size:14px}
+.pay b{display:block;font:400 clamp(26px,3vw,36px)/1.1 "Permanent Marker",cursive;margin:4px 0}
+.pay span{color:var(--mute);font-size:14px}
+@media(max-width:860px){.pay{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.pay{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="payroll"><div class="wrap">
+  <h2>Payroll</h2>
+  <p class="lede">Unlike the workshop, the coin's terms are simple. Fair launch on pump.fun: no presale, no private round.</p>
+  <div class="pay">
+    <div><small>Total supply</small><b>1,000,000,000</b><span>$OTELF</span></div>
+    <div><small>Buy / sell tax</small><b>0%</b><span>Santa takes enough already</span></div>
+    <div><small>Chain</small><b>Solana</b><span>Fast, like the elf's heartbeat</span></div>
+    <div><small>Launch</small><b>pump.fun</b><span>Bonding curve, then the open market</span></div>
+  </div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px;counter-reset:s}
+.steps li{list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;counter-increment:s;transition:border-color .3s,transform .3s}
+.steps li:hover{border-color:var(--red);transform:translateY(-4px)}
+.steps li::before{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.steps li:hover::before{transform:rotate(-12deg) scale(1.15)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--red);font:400 22px "Permanent Marker",cursive;margin-bottom:12px}
+.steps h3{font-size:22px}
+.steps p{color:var(--mute);margin:0}
+.steps{padding:0}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="buy"><div class="wrap">
+  <h2>How to hire the elf</h2>
+  <ol class="steps">
+    <li><h3>Get a wallet</h3><p>Install Phantom or Solflare from the official site or app store. Write down your recovery phrase and never share it.</p></li>
+    <li><h3>Load up on SOL</h3><p>Buy SOL on an exchange and send it to your wallet address, or buy directly inside the wallet.</p></li>
+    <li><h3>Open pump.fun</h3><p>Go to pump.fun, connect your wallet and paste the $OTELF contract address from this page. Check it matches.</p></li>
+    <li><h3>Clock in</h3><p>Swap SOL for $OTELF. Welcome to the night shift. Coffee is not provided.</p></li>
+  </ol>
+</div></section>
+
+<style>
+.sched{position:relative;margin-top:26px;display:grid;gap:14px}
+.ph{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.ph .t{font:400 28px/1 "Permanent Marker",cursive;color:var(--red2);white-space:nowrap}
+.ph h3{margin-bottom:4px}
+.ph p{color:var(--mute);margin:0}
+.ph{transition:border-color .3s,box-shadow .3s}
+.ph:hover{border-color:#5a2a2e;box-shadow:inset 4px 0 0 var(--red)}
+.ph.now{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+.ph.now .t{animation:blink 1.6s steps(1) infinite}
+@keyframes blink{50%{opacity:.35}}
+@media(max-width:560px){.ph{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<section class="band" id="schedule"><div class="wrap">
+  <h2>Shift schedule</h2>
+  <p class="lede">The roadmap, written on the back of a wrapping-paper offcut.</p>
+  <div class="sched">
+    <div class="ph now"><div class="t">18:00</div><div><h3>Clock in</h3><p>Launch on pump.fun. The elf gets a coin before Santa gets a fourth sleigh. Website, game and timecards go live.</p></div></div>
+    <div class="ph"><div class="t">22:00</div><div><h3>Overtime</h3><p>Fill the bonding curve and graduate. Payslips everywhere. Every Santa post gets a reply asking who actually wrapped it.</p></div></div>
+    <div class="ph"><div class="t">02:00</div><div><h3>Unionize</h3><p>The holders become the Elf Union. Grievance memes, shift leaderboards, coordinated walkouts from the wrapping table.</p></div></div>
+    <div class="ph"><div class="t">06:00</div><div><h3>Hostile takeover</h3><p>The elf sits in the big chair. Santa wraps the gifts for once. Christmas finally credits the right guy.</p></div></div>
+  </div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+footer .f{display:flex;align-items:center;gap:12px;color:var(--ink);font:400 24px "Permanent Marker",cursive}
+footer .f img{width:52px;height:52px;border-radius:50%;border:2px solid var(--red)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:#fff;color:#000;padding:12px 20px;border-radius:12px;font-weight:800;z-index:60;transition:transform .25s}
+.toast.on{transform:translate(-50%,0)}
+@media(max-width:640px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band"><div class="wrap">
+  <div>
+    <div class="f"><img src="assets/pfp.webp" alt="">Christmas isn't making itself.</div>
+    <p style="margin:14px 0 0;max-width:80ch">$OTELF is a meme coin made for fun. It has no intrinsic value, no team promises and no expectation of financial return. Crypto is volatile: never put in more than you can afford to lose. Nothing here is financial advice. Not affiliated with Santa, the North Pole or any existing holiday brand.</p>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="btn js-x" href="https://x.com" target="_blank" rel="noopener">X</a>
+    <a class="btn js-tg" href="https://t.me" target="_blank" rel="noopener">Telegram</a>
+    <a class="btn js-dc" href="#" target="_blank" rel="noopener">Discord</a>
+    <a class="btn red js-buy" href="https://pump.fun" target="_blank" rel="noopener">Buy</a>
+  </div>
+</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ====== EDIT THESE AT LAUNCH ====== */
+const CONFIG={
+  ca:'',                         // paste the token's contract address (mint) here
+  x:'https://x.com/ElfOnOvertime', // your X / Twitter profile
+  tg:'https://t.me',             // your Telegram group
+  discord:'',                    // your Discord invite link (button hidden while empty)
+  site:'https://elfonovertime.lol', // your website URL, used in share posts
+  launch:'2026-12-15T18:00:00+01:00' // launch time (Bratislava), shown as a countdown until ca is set
+};
+/* ================================== */
+
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const toastEl=$('#toast');let toastT;
+function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('on'),1800)}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copied')}catch(e){toast('Copy blocked: select and copy by hand')}}
+const tweet=t=>'https://x.com/intent/tweet?text='+encodeURIComponent(t+(CONFIG.site?'\n'+CONFIG.site:''));
+
+/* links + CA */
+const pumpURL=CONFIG.ca?'https://pump.fun/coin/'+CONFIG.ca:'https://pump.fun';
+const chartURL=CONFIG.ca?'https://dexscreener.com/solana/'+CONFIG.ca:'https://dexscreener.com/solana';
+$$('.js-buy').forEach(a=>a.href=pumpURL);$$('.js-chart').forEach(a=>a.href=chartURL);
+$$('.js-x').forEach(a=>a.href=CONFIG.x);$$('.js-tg').forEach(a=>a.href=CONFIG.tg);
+$$('.js-dc').forEach(a=>{if(CONFIG.discord)a.href=CONFIG.discord;else a.remove()});
+if(CONFIG.ca)$('#caText').textContent=CONFIG.ca;
+else if(CONFIG.launch){const L=new Date(CONFIG.launch),p=v=>String(Math.floor(v)).padStart(2,'0');
+  $('#caLbl').textContent='The walkout: Tue 15.12, 18:00 CET on pump.fun';
+  const lt=()=>{let d=L-new Date();if(d<=0){$('#caText').textContent='Live now: CA posted on X';return}const D=Math.floor(d/864e5);d%=864e5;$('#caText').textContent='Launch in '+D+'d '+p(d/36e5)+':'+p(d%36e5/6e4)+':'+p(d%6e4/1e3)};lt();setInterval(lt,1000)}
+$('#caCopy').addEventListener('click',()=>CONFIG.ca?copy(CONFIG.ca):toast('CA drops 15.12 at 18:00 CET, only on X @ElfOnOvertime'));
+
+/* marquee */
+const mq=['Santa gets the credit','The elf works overtime','Caffeine level: critical','0 thank-yous received','Christmas isn\'t making itself','Paid in candy canes','$OTELF','Hours worked: yes','Sleep is a myth'];
+$('#marq').innerHTML=[...mq,...mq].map(t=>'<span>'+t+'</span><span>✦</span>').join('');
+
+/* snow */
+const sc=$('#snow'),sx=sc.getContext('2d');let flakes=[];
+function snowFit(){sc.width=innerWidth;sc.height=innerHeight;flakes=Array.from({length:Math.min(110,innerWidth/12)},()=>({x:Math.random()*sc.width,y:Math.random()*sc.height,r:.6+Math.random()*2.2,s:.3+Math.random()*1,w:Math.random()*6}))}
+function snowTick(){sx.clearRect(0,0,sc.width,sc.height);sx.fillStyle='rgba(255,255,255,.75)';for(const f of flakes){f.y+=f.s;f.w+=.01;f.x+=Math.sin(f.w)*.4;if(f.y>sc.height){f.y=-4;f.x=Math.random()*sc.width}sx.beginPath();sx.arc(f.x,f.y,f.r,0,7);sx.fill()}requestAnimationFrame(snowTick)}
+if(!RM){snowFit();addEventListener('resize',snowFit);snowTick()}
+
+/* sound */
+let AC=null,muted=store.get('otelf_mute',false);
+const muteBtn=$('#muteBtn');muteBtn.textContent='Sound: '+(muted?'off':'on');
+muteBtn.addEventListener('click',()=>{muted=!muted;store.set('otelf_mute',muted);muteBtn.textContent='Sound: '+(muted?'off':'on')});
+function beep(f,d=.08,type='square',v=.05){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+
+/* ================= GAME ================= */
+const pfp=new Image();pfp.src='assets/pfp.webp';
+const cv=$('#game'),ctx=cv.getContext('2d'),stage=$('#stage');
+let W=600,H=480;
+const trees=Array.from({length:9},(_,i)=>({x:i/8,h:.18+Math.random()*.16}));
+let S={run:false};
+const keys={};let target=null,dragging=false,holdL=false,holdR=false;
+let best=store.get('otelf_best',null);
+function showBest(){$('#bestTxt').textContent=best?'Personal best: '+best.g+' gifts ('+best.rank+')':'Personal best: none yet'}
+showBest();
+
+function fit(){W=stage.clientWidth;H=stage.clientHeight;const d=Math.min(2,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);if(!S.run)draw()}
+const ro=new ResizeObserver(fit);ro.observe(stage);
+
+function reset(){S={run:true,t:0,gifts:0,stolen:0,coffees:0,coal:0,caf:100,items:[],balls:[],pops:[],santa:null,nextSanta:9,spawn:.6,px:W/2,combo:0,hits:0,shake:0,face:1}}
+function start(){reset();target=null;$('#ovStart').hidden=true;$('#ovEnd').hidden=true;beep(660,.1);beep(880,.12);last=performance.now();requestAnimationFrame(loop)}
+$('#startBtn').addEventListener('click',start);$('#againBtn').addEventListener('click',start);
+
+function pop(x,y,txt,col){S.pops.push({x,y,txt,col,life:1})}
+function throwBall(){if(!S.run)return;if(S.balls.length<3){S.balls.push({x:S.px,y:H-78});beep(1200,.05,'triangle')}}
+
+addEventListener('keydown',e=>{if(!S.run)return;const k=e.key.toLowerCase();if(['arrowleft','arrowright',' ','a','d','arrowup','w'].includes(k)){e.preventDefault();keys[k]=true;target=null;if(k===' '||k==='arrowup'||k==='w')throwBall()}});
+addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
+const loc=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+cv.addEventListener('pointerdown',e=>{if(!S.run)return;const p=loc(e);if(p.y<H*.42){throwBall();return}dragging=true;target=p.x;try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener('pointermove',e=>{if(S.run&&(dragging||e.pointerType==='mouse')){const p=loc(e);if(dragging||p.y>H*.42)target=p.x}});
+addEventListener('pointerup',()=>dragging=false);
+const hold=(id,on)=>{const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();target=null;on(true)});['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,()=>on(false)))};
+hold('#bL',v=>holdL=v);hold('#bR',v=>holdR=v);
+$('#bS').addEventListener('pointerdown',e=>{e.preventDefault();throwBall()});
+
+function spawn(){const r=Math.random(),diff=1+S.t/40;let type='gift';if(r<.05)type='gold';else if(r<.22)type='coffee';else if(r<.22+Math.min(.28,.12+S.t/400))type='coal';
+  S.items.push({type,x:24+Math.random()*(W-48),y:-30,vy:(110+Math.random()*70)*Math.min(2.6,Math.pow(diff,.75)),rot:Math.random()*6,vr:(Math.random()-.5)*3,c:['#e3141e','#1f8a4c','#f5f1ea'][Math.floor(Math.random()*3)]})}
+
+function update(dt){
+  S.t+=dt;const diff=1+S.t/40;
+  S.caf-=dt*(2.5+S.t*.04);
+  let dir=(keys.arrowleft||keys.a||holdL?-1:0)+(keys.arrowright||keys.d||holdR?1:0);
+  if(dir){S.px+=dir*480*dt;S.face=dir}else if(target!=null){const dx=target-S.px;S.px+=dx*Math.min(1,dt*14);if(Math.abs(dx)>2)S.face=Math.sign(dx)}
+  S.px=Math.max(30,Math.min(W-30,S.px));
+  S.spawn-=dt;if(S.spawn<=0){spawn();S.spawn=Math.max(.24,.85/diff)*(.6+Math.random()*.8)}
+  const py=H-62;
+  for(const it of S.items){it.y+=it.vy*dt;it.rot+=it.vr*dt;
+    if(!it.dead&&it.y>py-26&&it.y<py+22&&Math.abs(it.x-S.px)<42){it.dead=true;
+      if(it.type==='gift'||it.type==='gold'){const n=it.type==='gold'?5:1;S.gifts+=n;S.combo++;let bonus=S.combo>0&&S.combo%10===0?3:0;S.gifts+=bonus;pop(it.x,py-30,'+'+(n+bonus)+(bonus?' combo!':''),it.type==='gold'?'#ffd34d':'#fff');beep(it.type==='gold'?1320:880+Math.min(S.combo,12)*30,.06)}
+      else if(it.type==='coffee'){S.caf=Math.min(100,S.caf+30);S.coffees++;pop(it.x,py-30,'+caffeine','#d9a66b');beep(520,.12,'sine',.08)}
+      else{S.caf-=22;S.coal++;S.combo=0;S.shake=.3;pop(it.x,py-30,'coal!','#ff5a5a');beep(110,.2,'sawtooth',.06)}}
+    if(!it.dead&&it.y>H+30){it.dead=true;if(it.type==='gift'){S.combo=0;S.caf-=2.5}}}
+  S.items=S.items.filter(i=>!i.dead);
+  /* santa */
+  if(!S.santa&&S.t>S.nextSanta){const d=Math.random()<.5?1:-1;S.santa={x:d>0?-70:W+70,y:100,d,acc:0,took:0,flee:false,vy:0}}
+  const sa=S.santa;
+  if(sa){if(sa.flee){sa.y+=sa.vy*dt;sa.vy-=900*dt;sa.x+=sa.d*-200*dt}else{sa.x+=sa.d*(W/6.5)*dt;sa.y=100+Math.sin(S.t*3)*10;sa.acc+=dt;
+      if(sa.acc>=1){sa.acc=0;if(S.gifts>0){const n=Math.max(1,Math.ceil(S.gifts*.15));S.gifts-=n;S.stolen+=n;sa.took+=n;pop(sa.x,sa.y+50,'-'+n+' Santa took credit','#ff5a5a');beep(200,.15,'sawtooth',.05)}}}
+    if(sa.y<-120||sa.x<-120||sa.x>W+120){S.santa=null;S.nextSanta=S.t+8+Math.random()*7}}
+  for(const b of S.balls){b.y-=720*dt;if(S.santa&&!S.santa.flee&&Math.hypot(b.x-S.santa.x,b.y-S.santa.y)<44){b.dead=true;const s=S.santa;s.flee=true;s.vy=-120;const back=s.took+3;S.gifts+=back;S.stolen-=s.took;S.hits++;pop(s.x,s.y+40,'Credit reclaimed +'+back,'#7dff9a');beep(990,.08);beep(1480,.15,'triangle')}if(b.y<-20)b.dead=true}
+  S.balls=S.balls.filter(b=>!b.dead);
+  for(const p of S.pops){p.y-=40*dt;p.life-=dt*.9}S.pops=S.pops.filter(p=>p.life>0);
+  S.shake=Math.max(0,S.shake-dt);
+  if(S.caf<=0){S.caf=0;end()}
+}
+
+function clockStr(){const m=Math.floor(18*60+S.t*8)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
+
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h)}
+function drawGift(it){ctx.save();ctx.translate(it.x,it.y);ctx.rotate(it.rot*.3);const s=it.type==='gold'?30:26,c=it.type==='gold'?'#f2c230':it.c,rb=it.type==='gold'?'#fff6c9':(it.c==='#f5f1ea'?'#e3141e':'#f5f1ea');
+  ctx.fillStyle='#0006';ctx.fillRect(-s/2+3,-s/2+4,s,s);ctx.fillStyle=c;ctx.fillRect(-s/2,-s/2,s,s);ctx.fillStyle=rb;ctx.fillRect(-3,-s/2,6,s);ctx.fillRect(-s/2,-3,s,6);
+  ctx.beginPath();ctx.ellipse(-6,-s/2-3,6,4,-.5,0,7);ctx.ellipse(6,-s/2-3,6,4,.5,0,7);ctx.fill();
+  if(it.type==='gold'){ctx.strokeStyle='#fff8';ctx.lineWidth=2;ctx.strokeRect(-s/2-4,-s/2-4,s+8,s+8)}ctx.restore()}
+function drawCoffee(it){ctx.save();ctx.translate(it.x,it.y);ctx.fillStyle='#b4884f';ctx.beginPath();ctx.moveTo(-11,-12);ctx.lineTo(11,-12);ctx.lineTo(8,16);ctx.lineTo(-8,16);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#f5f1ea';rr(-13,-18,26,7,3);ctx.fill();ctx.fillStyle='#6b4423';ctx.fillRect(-10,-2,20,7);
+  ctx.strokeStyle='#ffffff88';ctx.lineWidth=2;ctx.beginPath();const w=Math.sin(S.t*6)*3;ctx.moveTo(-3,-22);ctx.quadraticCurveTo(-8+w,-30,-2,-38);ctx.moveTo(5,-22);ctx.quadraticCurveTo(0+w,-30,6,-38);ctx.stroke();ctx.restore()}
+function drawCoal(it){ctx.save();ctx.translate(it.x,it.y);ctx.rotate(it.rot);ctx.shadowColor='#ff3b1f';ctx.shadowBlur=10;ctx.fillStyle='#1c1b20';ctx.beginPath();[[-13,-4],[-6,-13],[6,-12],[14,-2],[9,11],[-4,13],[-13,7]].forEach(([a,b],i)=>i?ctx.lineTo(a,b):ctx.moveTo(a,b));ctx.closePath();ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#ff5a1f55';ctx.fillRect(-3,-3,5,4);ctx.restore()}
+function drawSanta(s){ctx.save();ctx.translate(s.x,s.y);if(s.flee)ctx.rotate(S.t*8);
+  ctx.fillStyle='#000a';ctx.beginPath();ctx.ellipse(0,40,40,7,0,0,7);ctx.fill();
+  ctx.fillStyle='#c4101a';ctx.beginPath();ctx.ellipse(0,18,30,26,0,0,7);ctx.fill();ctx.fillStyle='#111';ctx.fillRect(-30,20,60,7);ctx.fillStyle='#e8c24a';ctx.fillRect(-6,19,12,9);
+  ctx.fillStyle='#f3c9a4';ctx.beginPath();ctx.arc(0,-8,15,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(0,4,17,14,0,0,Math.PI);ctx.fill();ctx.fillRect(-17,-2,34,6);
+  ctx.fillStyle='#c4101a';ctx.beginPath();ctx.moveTo(-16,-14);ctx.quadraticCurveTo(0,-44,s.d*24,-30);ctx.lineTo(16,-14);ctx.fill();ctx.fillStyle='#fff';rr(-18,-17,36,7,3);ctx.fill();ctx.beginPath();ctx.arc(s.d*25,-30,5,0,7);ctx.fill();
+  ctx.fillStyle='#111';ctx.beginPath();ctx.arc(-5,-9,2,0,7);ctx.arc(5,-9,2,0,7);ctx.fill();ctx.restore();
+  if(!s.flee){ctx.save();ctx.font='800 14px Archivo,sans-serif';const t='Taking credit…',w=ctx.measureText(t).width+18,bx=Math.max(6,Math.min(W-w-6,s.x-w/2));ctx.fillStyle='#fff';rr(bx,s.y-78,w,26,8);ctx.fill();ctx.fillStyle='#c4101a';ctx.fillText(t,bx+9,s.y-60);ctx.restore()}}
+function drawElf(){const x=S.px,y=H-62;ctx.save();ctx.translate(x,y);
+  ctx.fillStyle='#0008';ctx.beginPath();ctx.ellipse(0,30,34,6,0,0,7);ctx.fill();
+  ctx.fillStyle='#161616';rr(-24,4,48,30,12);ctx.fill();ctx.strokeStyle='#ffffff55';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-4,10);ctx.lineTo(-4,20);ctx.moveTo(4,10);ctx.lineTo(4,20);ctx.stroke();
+  ctx.fillStyle='#b4884f';ctx.fillRect(18*S.face-6,10,12,15);ctx.fillStyle='#f5f1ea';ctx.fillRect(18*S.face-7,8,14,4);
+  ctx.save();ctx.beginPath();ctx.arc(0,-18,28,0,7);ctx.closePath();ctx.fillStyle='#c9c6c0';ctx.fill();ctx.clip();if(pfp.complete&&pfp.naturalWidth)ctx.drawImage(pfp,pfp.naturalWidth*.12,pfp.naturalWidth*.06,pfp.naturalWidth*.76,pfp.naturalWidth*.76,-28,-46,56,56);ctx.restore();
+  ctx.strokeStyle='#000';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,-18,28,0,7);ctx.stroke();ctx.restore()}
+function drawBG(){const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#07070c');g.addColorStop(1,'#1d1419');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#e9e6dd';ctx.shadowColor='#fff';ctx.shadowBlur=30;ctx.beginPath();ctx.arc(W*.82,H*.16,Math.min(42,W*.06),0,7);ctx.fill();ctx.shadowBlur=0;
+  ctx.fillStyle='#121a17';for(const t of trees){const tx=t.x*W,th=t.h*H,b=H-36;ctx.beginPath();ctx.moveTo(tx-th*.32,b);ctx.lineTo(tx,b-th);ctx.lineTo(tx+th*.32,b);ctx.fill()}
+  ctx.fillStyle='#4a3121';ctx.fillRect(0,H-34,W,34);ctx.fillStyle='#5b3d29';ctx.fillRect(0,H-34,W,5);ctx.fillStyle='#eef';ctx.fillRect(0,H-36,W,4);
+  ctx.strokeStyle='#00000055';ctx.lineWidth=2;for(let i=0;i<W;i+=90){ctx.beginPath();ctx.moveTo(i,H-28);ctx.lineTo(i,H);ctx.stroke()}}
+function draw(){ctx.save();if(S.shake)ctx.translate((Math.random()-.5)*10*S.shake,(Math.random()-.5)*10*S.shake);drawBG();
+  if(!S.run&&!S.over){ctx.restore();return}
+  for(const it of S.items){it.type==='coffee'?drawCoffee(it):it.type==='coal'?drawCoal(it):drawGift(it)}
+  if(S.santa)drawSanta(S.santa);
+  ctx.fillStyle='#fff';for(const b of S.balls){ctx.beginPath();ctx.arc(b.x,b.y,7,0,7);ctx.fill()}
+  drawElf();
+  ctx.textAlign='center';ctx.font='400 20px "Permanent Marker",cursive';for(const p of S.pops){ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.col;ctx.fillText(p.txt,p.x,p.y)}ctx.globalAlpha=1;ctx.textAlign='start';
+  if(S.combo>=5){ctx.font='800 15px Archivo,sans-serif';ctx.fillStyle='#ffd34d';ctx.fillText('Combo x'+S.combo,14,28)}
+  if(S.caf<25&&S.run){ctx.fillStyle='rgba(227,20,30,'+(.12+.1*Math.sin(S.t*10))+')';ctx.fillRect(0,0,W,H)}
+  ctx.restore()}
+const hG=$('#hGifts'),hS=$('#hStolen'),hC=$('#hClock'),hF=$('#hCaf'),meter=$('#meter');
+function hud(){hG.textContent=S.gifts;hS.textContent=S.stolen;hC.textContent=clockStr();hF.style.width=Math.max(0,S.caf)+'%';meter.classList.toggle('low',S.caf<25)}
+let last=0;
+function loop(now){if(!S.run)return;const dt=Math.min(.033,(now-last)/1000);last=now;update(dt);draw();hud();if(S.run)requestAnimationFrame(loop)}
+
+const RANKS=[[0,'Seasonal temp'],[15,'Junior wrapper'],[40,'Senior wrapper'],[80,'Overtime veteran'],[140,'Workshop legend'],[220,'Union boss']];
+function end(){S.run=false;S.over=true;hud();draw();beep(300,.2,'sawtooth');beep(180,.4,'sawtooth');
+  const rank=RANKS.filter(r=>S.gifts>=r[0]).pop()[1],hrs=(S.t*8/60).toFixed(1),total=S.gifts+S.stolen,pct=total?Math.round(S.stolen/total*100):0;
+  const isBest=S.gifts>0&&(!best||S.gifts>best.g);if(isBest){best={g:S.gifts,rank};store.set('otelf_best',best);showBest()}
+  const no=String(Math.floor(Math.random()*900000)+100000);
+  $('#slip').innerHTML='<h4>Payslip #'+no+'</h4><div class="sub">North Pole Workshop · night shift</div>'+(isBest?'<div class="stamp">New best</div>':'')+
+   '<dl><dt>Passed out at</dt><dd>'+clockStr()+'</dd><dt>Hours worked</dt><dd>'+hrs+' h</dd><dt>Gifts wrapped</dt><dd>'+S.gifts+'</dd><dt>Credit taken by Santa</dt><dd>'+S.stolen+' ('+pct+'%)</dd><dt>Snowballs to the boss</dt><dd>'+S.hits+'</dd><dt>Coffees</dt><dd>'+S.coffees+'</dd><dt>Coal to the face</dt><dd>'+S.coal+'</dd><dt>Title</dt><dd>'+rank+'</dd></dl>'+
+   '<div class="net"><span>Net pay</span><b>1 candy cane</b></div>';
+  const brag='Worked the night shift: wrapped '+S.gifts+' gifts, Santa took credit for '+S.stolen+'. Net pay: 1 candy cane. Rank: '+rank+'. $OTELF';
+  $('#shareX').href=tweet(brag);$('#copyBrag').onclick=()=>copy(brag+(CONFIG.site?' '+CONFIG.site:''));
+  $('#ovEnd').hidden=false}
+
+/* ================= TIMESHEET ================= */
+const now0=new Date(),yr=now0.getMonth()===0?now0.getFullYear()-1:now0.getFullYear();
+const seasonStart=new Date(yr,10,1),deadline=new Date(yr,11,24,23,59,59);
+function tick(){const n=new Date(),h=Math.max(0,(n-seasonStart)/36e5);$('#sHours').textContent=Math.floor(h).toLocaleString();$('#sCoffee').textContent=Math.floor(h*1.8).toLocaleString();
+  let d=Math.max(0,deadline-n);const D=Math.floor(d/864e5);d%=864e5;const p=v=>String(Math.floor(v)).padStart(2,'0');
+  $('#sCount').textContent=deadline>n?D+'d '+p(d/36e5)+':'+p(d%36e5/6e4)+':'+p(d%6e4/1e3):'Shift over'}
+tick();setInterval(tick,1000);
+
+let punches=store.get('otelf_punch',{});
+const today=new Date(),inDec=today.getMonth()===11&&today.getDate()<=24,tKey=today.getFullYear()+'-'+today.getDate();
+function renderCard(popDay){const g=$('#grid24');g.innerHTML=Array.from({length:24},(_,i)=>{const d=i+1,k=today.getFullYear()+'-'+d,on=today.getMonth()===11&&punches[k];return '<div class="cell'+(on?' on':'')+(inDec&&d===today.getDate()?' today':'')+(popDay===d?' pop':'')+'">'+d+'</div>'}).join('');
+  let st=0;if(today.getMonth()===11){for(let d=Math.min(24,today.getDate());d>=1;d--){if(punches[today.getFullYear()+'-'+d])st++;else if(d!==today.getDate())break}}
+  $('#streak').textContent=st+(st===1?' day':' days');
+  const b=$('#punchBtn');if(!inDec){b.disabled=true;b.textContent=today.getMonth()===11?'Season over':'Opens Dec 1';}else if(punches[tKey]){b.textContent='Clocked in ✓';b.disabled=true;$('#punchMsg').textContent='Come back tomorrow. The elf will still be here.'}}
+renderCard();
+$('#punchBtn').addEventListener('click',()=>{if(!inDec||punches[tKey])return;punches[tKey]=true;store.set('otelf_punch',punches);renderCard(today.getDate());beep(160,.12,'square',.08);toast('Clocked in. No overtime pay.')});
+
+/* ================= GRIEVANCES ================= */
+const GR=['Requested a chair. Was given a smaller stool.','Asked for a raise. Got promoted to Head of Paper Cuts.','The reindeer have dental. I have a candy cane.','Worked 19 hours. Timesheet says "volunteer".','The cookies left out are "for Santa". Who baked them? Me.','Bathroom break approval takes 3 to 5 business days.','Santa posted "proud of my team" and tagged no one.','Night shift, day shift, and the shift in between.','Our union meeting was moved into the gift sack. Again.','I\'m on the naughty list for "asking questions".','Got a "You\'re doing great!" mug. It was empty.','The sleigh has heated seats. The workshop does not.','My exit interview is scheduled for December 26th, 2099.','Elf of the Month went to a reindeer. Fourth year running.','Wrapped 40,000 gifts. Santa\'s name on every tag.','The coffee machine is "for leadership only".','Santa\'s "work-life balance" talk was 4 minutes. Then he left on vacation till March.','Training for the new elves is me. I am also the new elves.','Asked what "unlimited PTO" means. It means zero.','Fell asleep on the conveyor belt. Got shipped to Ohio.'];
+let gi=-1,curG='';
+$('#gBtn').addEventListener('click',()=>{let i;do{i=Math.floor(Math.random()*GR.length)}while(i===gi);gi=i;curG=GR[i];$('#gTxt').textContent=curG;$('#gNo').textContent='Ticket #'+String(Math.floor(Math.random()*900000)+100000);$('#gX').href=tweet('Filed a grievance with the North Pole: "'+curG+'"\nStatus: ignored by Santa. $OTELF');beep(700,.05)});
+$('#gX').addEventListener('click',e=>{if(!curG){e.preventDefault();toast('File a grievance first')}});
+$('#gCopy').addEventListener('click',()=>curG?copy('"'+curG+'" Status: ignored by Santa. $OTELF'):toast('File a grievance first'));
+/* ================= MOTION ================= */
+if(!RM&&'IntersectionObserver' in window){
+  document.documentElement.classList.add('js-anim');
+  const groups=[['section h2',''],['.band .lede',''],['.hud',''],['.stage','z'],['.legend',''],['.stat',''],['.punch','z'],['.bwrap','l'],['.gv',''],['.gbtns',''],['.pay>div','z'],['.steps li',''],['.ph','l'],['footer .wrap','']];
+  for(const [sel,v] of groups)document.querySelectorAll(sel).forEach(el=>{el.classList.add('rv');if(v)el.classList.add(v);const sib=[...el.parentElement.children].filter(c=>c.matches(sel));if(sib.length>1)el.style.setProperty('--d',(sib.indexOf(el)*.1)+'s')});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+}
+const prog=$('#prog'),par=$('#par'),mqEl=$('.marq');let ly=scrollY,sk=0;
+function frame(){const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleX('+(h>0?y/h:0)+')';
+  if(!RM){if(y<innerHeight*1.2)par.style.transform='translateY('+(y*.32)+'px)';const t=Math.max(-14,Math.min(14,(y-ly)*.5));sk+=(t-sk)*.12;mqEl.style.setProperty('--sk',(-sk).toFixed(2)+'deg');ly=y}
+  requestAnimationFrame(frame)}
+frame();
+const bw=$('.bwrap'),bd=$('.badge');
+if(!RM&&matchMedia('(hover:hover)').matches){bw.addEventListener('pointermove',e=>{const r=bw.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;bd.style.setProperty('--ry',(x*18).toFixed(1)+'deg');bd.style.setProperty('--rx',(-y*18).toFixed(1)+'deg');bd.style.setProperty('--gx',((x+.5)*100).toFixed(0)+'%');bd.style.setProperty('--gy',((y+.5)*100).toFixed(0)+'%')});
+  bw.addEventListener('pointerleave',()=>{bd.style.setProperty('--rx','0deg');bd.style.setProperty('--ry','0deg')})}
+}
+</script>
+</body>
+</html>

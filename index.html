@@ -413,7 +413,7 @@ footer .f img{width:52px;height:52px;border-radius:50%;border:2px solid var(--re
 const CONFIG={
   ca:'',                         // paste the token's contract address (mint) here
   x:'https://x.com/ElfOnOvertime', // your X / Twitter profile
-  tg:'https://t.me',             // your Telegram group
+  tg:'',                         // Telegram group (button hidden while empty)
   discord:'',                    // your Discord invite link (button hidden while empty)
   site:'https://elfonovertime.lol', // your website URL, used in share posts
   launch:'2026-12-15T18:00:00+01:00' // launch time (Bratislava), shown as a countdown until ca is set
@@ -432,7 +432,7 @@ const tweet=t=>'https://x.com/intent/tweet?text='+encodeURIComponent(t+(CONFIG.s
 const pumpURL=CONFIG.ca?'https://pump.fun/coin/'+CONFIG.ca:'https://pump.fun';
 const chartURL=CONFIG.ca?'https://dexscreener.com/solana/'+CONFIG.ca:'https://dexscreener.com/solana';
 $$('.js-buy').forEach(a=>a.href=pumpURL);$$('.js-chart').forEach(a=>a.href=chartURL);
-$$('.js-x').forEach(a=>a.href=CONFIG.x);$$('.js-tg').forEach(a=>a.href=CONFIG.tg);
+$$('.js-x').forEach(a=>a.href=CONFIG.x);$$('.js-tg').forEach(a=>{if(CONFIG.tg)a.href=CONFIG.tg;else a.remove()});
 $$('.js-dc').forEach(a=>{if(CONFIG.discord)a.href=CONFIG.discord;else a.remove()});
 if(CONFIG.ca)$('#caText').textContent=CONFIG.ca;
 else if(CONFIG.launch){const L=new Date(CONFIG.launch),p=v=>String(Math.floor(v)).padStart(2,'0');

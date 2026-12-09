@@ -416,7 +416,7 @@ const CONFIG={
   tg:'',                         // Telegram group (button hidden while empty)
   discord:'https://discord.gg/BaEvmQ9dcQ', // Discord invite (button hidden while empty)
   site:'https://elfonovertime.lol', // your website URL, used in share posts
-  launch:'2026-12-15T18:00:00+01:00' // launch time (Bratislava), shown as a countdown until ca is set
+  launch:'2026-12-22T18:00:00+01:00' // launch time (Bratislava), shown as a countdown until ca is set
 };
 /* ================================== */
 
@@ -436,9 +436,9 @@ $$('.js-x').forEach(a=>a.href=CONFIG.x);$$('.js-tg').forEach(a=>{if(CONFIG.tg)a.
 $$('.js-dc').forEach(a=>{if(CONFIG.discord)a.href=CONFIG.discord;else a.remove()});
 if(CONFIG.ca)$('#caText').textContent=CONFIG.ca;
 else if(CONFIG.launch){const L=new Date(CONFIG.launch),p=v=>String(Math.floor(v)).padStart(2,'0');
-  $('#caLbl').textContent='The walkout: Tue 15.12, 18:00 CET on pump.fun';
+  $('#caLbl').textContent='The walkout: Tue 22.12, 18:00 CET on pump.fun';
   const lt=()=>{let d=L-new Date();if(d<=0){$('#caText').textContent='Live now: CA posted on X';return}const D=Math.floor(d/864e5);d%=864e5;$('#caText').textContent='Launch in '+D+'d '+p(d/36e5)+':'+p(d%36e5/6e4)+':'+p(d%6e4/1e3)};lt();setInterval(lt,1000)}
-$('#caCopy').addEventListener('click',()=>CONFIG.ca?copy(CONFIG.ca):toast('CA drops 15.12 at 18:00 CET, only on X @ElfOnOvertime'));
+$('#caCopy').addEventListener('click',()=>CONFIG.ca?copy(CONFIG.ca):toast('CA drops 22.12 at 18:00 CET, only on X @ElfOnOvertime'));
 
 /* marquee */
 const mq=['Santa gets the credit','The elf works overtime','Caffeine level: critical','0 thank-yous received','Christmas isn\'t making itself','Paid in candy canes','$OTELF','Hours worked: yes','Sleep is a myth'];
